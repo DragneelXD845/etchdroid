@@ -30,7 +30,7 @@ import eu.depau.etchdroid.massstorage.setUpLibUSB
 import eu.depau.etchdroid.plugins.telemetry.Telemetry
 import eu.depau.etchdroid.service.WorkerServiceFlowImpl.verifyImage
 import eu.depau.etchdroid.service.WorkerServiceFlowImpl.writeImage
-import eu.depau.etchdroid.ui.ProgressActivity
+import eu.depau.etchdroid.extra.DrFlashActivity as ProgressActivity // tambahan fork: notifikasi membuka layar satu halaman
 import eu.depau.etchdroid.utils.TimeoutExpiredException
 import eu.depau.etchdroid.utils.broadcastReceiver
 import eu.depau.etchdroid.utils.exception.FirmwareNotAcceptedException

@@ -42,10 +42,17 @@
             android:label="@string/writing_image"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize" />
+        <!-- tambahan fork: layar satu halaman menggantikan MainActivity sebagai pintu masuk -->
         <activity
             android:name=".ui.MainActivity"
-            android:exported="true"
+            android:exported="false"
             android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".extra.DrFlashActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/DrFlashTheme"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

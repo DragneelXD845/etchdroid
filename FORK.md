@@ -88,3 +88,25 @@ git diff --name-only --diff-filter=MDR upstream/main...HEAD
 | `.github/workflows/build-test-debug.yml` | Pemicu diarahkan ke branch `drFlash`. |
 | `README.md` | README khusus drFlash. |
 | `app/build.gradle.kts` | Identitas drFlash di blok `foss`, dan tanda tangan dari environment (blok di akhir file). |
+| `app/src/main/AndroidManifest.xml` | Pintu masuk (ikon, buka file ISO/IMG) pindah ke `extra/DrFlashActivity`, dengan tema jendela hitam `DrFlashTheme`. |
+| `app/src/main/java/eu/depau/etchdroid/service/WorkerService.kt` | Satu baris impor, supaya notifikasi membuka layar satu halaman. |
+
+## 7. UI satu layar
+
+Seluruh tampilan drFlash ada di `eu/depau/etchdroid/extra/` (warna di `ui/theme/BrandColor.kt`).
+Dari repo asli dipakai intinya: `WorkerService`, penyimpanan USB, intent, `ProgressActivityViewModel`,
+dan `AutoJobRestarter`. Layar asli (`MainActivity`, `ProgressActivity`, dan lainnya) dibiarkan utuh
+tetapi tidak dipakai, supaya sinkron tidak bentrok.
+
+Karena layar asli tidak dipakai, **perubahan tampilan dari repo asli tidak otomatis muncul**.
+Setelah sinkron, periksa:
+
+- [ ] Perubahan di `ui/MainActivity.kt`, `ui/ConfirmOperationActivity.kt`, `ui/ProgressActivity.kt`
+      (pemeriksaan atau perbaikan alur baru perlu disalin ke `extra/`).
+- [ ] Impor `DrFlashActivity as ProgressActivity` di `WorkerService.kt` masih ada.
+- [ ] Daftar di halaman `man` masih sama dengan daftar perangkat dan image asli.
+
+Font JetBrains Mono (SIL OFL 1.1, cocok dengan GPL v3) ada di `app/src/main/res/font/`, lisensinya di
+`app/src/main/assets/licenses/`.
+
+Layar ini tidak meminta persetujuan telemetri, jadi hanya varian `foss` yang dirilis.

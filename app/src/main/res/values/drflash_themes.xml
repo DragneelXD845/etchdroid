@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- tambahan fork: jendela hitam sejak awal, supaya tidak ada kilat putih sebelum splash -->
+    <style name="DrFlashTheme" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

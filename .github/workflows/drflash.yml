@@ -40,6 +40,13 @@ jobs:
       - name: Unit tests
         run: ./gradlew testFossDebugUnitTest
 
+      # Gambar tiap layar dari DrFlashShotsTest, untuk dibandingkan dengan mockup
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: drflash-screens
+          path: app/build/screenshots/
+
       - name: Build debug APK
         run: ./gradlew assembleFossDebug
 
